@@ -1,0 +1,71 @@
+/* Push Up + website. Same colours as the app. */
+:root {
+  --red: #b43f3f; --red-dark: #8f2f2f; --orange: #ff8a2b; --cream: #fcefe6; --page: #fbf5f4;
+  --card: #ffffff; --text: #2b1d1d; --muted: #6b5656; --line: #eedfdd; --link: #a33434;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --cream: #241a19; --page: #171110; --card: #241b1a; --text: #f6eceb; --muted: #c4b1af; --line: #3b2c2a; --link: #f0a09a; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--page); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); }
+h1, h2, h3 { line-height: 1.15; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(28px, 4vw, 38px); }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 10; background: #fff; color: #000; padding: 8px 14px; }
+
+.top { position: sticky; top: 0; z-index: 5; background: var(--red); color: #fff; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 19px; text-decoration: none; white-space: nowrap; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+.top nav { display: flex; gap: 4px; }
+.top nav a { color: #fff; text-decoration: none; padding: 10px; font-size: 16px; border-radius: 10px; }
+.top nav a:hover { background: var(--red-dark); }
+a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+.hero { background: var(--red); color: #fff; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; }
+.hero h1 { font-size: clamp(38px, 6vw, 62px); letter-spacing: -.02em; }
+.hero p { font-size: 20px; max-width: 32em; margin: 20px 0 28px; }
+.nb { white-space: nowrap; }
+/* Shows only the phone: the top of the picture repeats the headline. */
+.hero .shot { aspect-ratio: 720 / 1000; object-fit: cover; object-position: bottom; align-self: end; width: min(400px, 100%); margin-inline: auto; }
+.hero .copy { padding: 56px 0; }
+.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.stores img { width: 190px; }
+.stores span { font-size: 16px; }
+
+section { padding: 72px 0; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 32px; margin-top: 32px; }
+.features h3 { font-size: 20px; margin-bottom: 8px; }
+.features p { margin: 0; color: var(--muted); }
+.look { background: var(--cream); }
+.shots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 32px; }
+.shots img { border-radius: 18px; }
+
+.policy { max-width: 760px; }
+.policy .date { color: var(--muted); margin: 8px 0 28px; }
+.policy h3 { font-size: 21px; margin: 36px 0 10px; }
+.policy ul { padding-left: 22px; }
+.policy li { margin-bottom: 8px; }
+.summary { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; }
+.summary p { margin: 0 0 6px; font-weight: 700; }
+.summary ul { margin: 0; }
+.contact { background: var(--cream); }
+.contact a { font-size: 20px; font-weight: 700; overflow-wrap: anywhere; }
+footer { padding: 28px 0; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 800px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 0; }
+  .hero .copy { padding: 40px 0 28px; }
+  .hero .shot { width: 300px; }
+  .features { grid-template-columns: 1fr; gap: 24px; }
+  section { padding: 52px 0; }
+  .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding: 0 20px 8px; }
+  .shots img { width: 240px; flex: none; scroll-snap-align: center; }
+}
+@media (max-width: 460px) { .brand span { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
